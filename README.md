@@ -1,3 +1,5 @@
+![Beacon indicator triage banner with animated radar sweep](docs/beacon-banner.gif)
+
 # Beacon
 
 **Browser-based phishing triage with optional IP network context**

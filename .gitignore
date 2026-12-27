@@ -26,3 +26,4 @@
 !/site/worker.mjs
 !/test/offline.test.mjs
 !/test/ui.test.mjs
+!/docs/beacon-banner.gif
