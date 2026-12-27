@@ -1,5 +1,10 @@
 ![Beacon indicator triage banner with animated radar sweep](docs/beacon-banner.gif)
 
+![Browser-based](https://img.shields.io/badge/Browser--based-0F766E?style=flat-square)
+![Public feeds](https://img.shields.io/badge/Public%20feeds-2563EB?style=flat-square)
+![Synthetic demo](https://img.shields.io/badge/Synthetic%20demo-7C3AED?style=flat-square)
+![Optional IP context](https://img.shields.io/badge/Optional%20IP%20context-D97706?style=flat-square)
+
 # Beacon
 
 **Browser-based phishing triage with optional IP network context**
@@ -7,6 +12,16 @@
 Beacon compares individual indicators or batches against public phishing lists in the current tab. It needs no backend, sign-in, API key or dependency installation. The release contains application files, documentation and synthetic examples only.
 
 **Start with Try demo batch.** It uses reserved examples and makes no feed or network-detail requests. For public matching, choose **Public feeds** and then **Load feeds**, review the download disclosure and confirm. Analyze one indicator per line, up to 200 lines of 4,096 characters each. Expand **Evidence** and **Feed coverage** to inspect the result.
+
+## Synthetic demo
+
+These screenshots use reserved examples and synthetic listings, not live feed results.
+
+![Beacon demo workspace with synthetic input and feed coverage](docs/beacon-demo.png)
+
+![Synthetic demo results with expanded evidence](docs/beacon-results.png)
+
+## How it works
 
 ![Pages serves application files. Confirming Load feeds retrieves complete lists into browser memory. Local IPtoASN files and indicators stay in the tab.](docs/flow.svg)
 
