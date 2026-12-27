@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>Beacon | Indicator triage</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="countries.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-dasharray="89 18" transform="rotate(-18 20 20)"/><circle cx="20" cy="20" r="10" stroke-dasharray="48 15"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>Beacon</div>
+<div class="product">Threat intelligence</div>
+<div class="local"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg>Local matching</div>
+</div></header>
+<main class="wrap">
+<div class="intro bar"><div><span class="eyebrow">ANALYST WORKSPACE</span>
+<h1>Indicator triage</h1></div>
+<div class="switch" role="group" aria-label="Data source"><button id="public" aria-pressed="true">Public feeds</button><button id="demo" aria-pressed="false">Synthetic demo</button></div></div>
+<div id="notice" role="status">No feeds loaded.</div>
+<noscript>JavaScript is required to analyze indicators.</noscript>
+<div class="grid">
+<section>
+<div class="bar"><h2><label for="input">Indicators</label></h2><button id="sample" class="link">Try demo batch</button></div>
+<p id="hint">Enter one IP, domain, HTTP(S) URL, MD5 or SHA256 per line. Defanged values are accepted. Country and ASN require your own IPtoASN file.</p>
+<textarea translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint count" id="input" placeholder="Paste indicators here…" rows="6"></textarea>
+<div class="bar under"><span id="count">0 / 200 lines</span><span>Ctrl + Enter</span></div>
+<div class="bar actions"><button class="primary" id="run" disabled>Analyze <span aria-hidden="true">→</span></button><button id="clear">Clear</button></div>
+</section>
+<section><div class="bar"><h2>Feed coverage</h2><button class="link" id="reload">Load feeds</button></div>
+<p id="source">Phishing.Database · ACTIVE</p>
+<p class="small" id="downloadInfo">Optional download from GitHub (API and raw files), roughly 16 MB or more. GitHub sees connection details and site origin. No inputs are sent. CORS or rate limits can prevent loading.</p>
+<button id="cancel" hidden>Cancel download</button>
+<div id="feeds"></div>
+<p class="small">Fetch times are UTC. A commit describes the repository, not when an indicator was last seen.</p>
+</section>
+</div>
+<section class="results">
+<div class="bar"><h2>Results <span id="total">0</span></h2><button id="forget">Clear all &amp; unload feeds</button></div>
+<p role="status" id="summary"></p>
+<div translate="no" id="rows"></div>
+</section>
+<section class="prefs">
+<details><summary>Privacy and network details</summary>
+<p>Matching stays in memory. Clear removes inputs and results. Clear all also drops the lists. Beacon does not save history or exports.</p>
+<p>Indicators stay in this tab. Only confirming Load feeds starts a GitHub download. For an eligible public IP, choose a local IPtoASN file in Results. No file is uploaded. Flags depend on a matching range, a valid country code and available local artwork. Network country cannot establish physical location or reputation.</p></details>
+<details><summary>How to interpret results</summary>
+<p>Exact listings take priority. A listed host suggests reviewing the URL in context. Shared infrastructure can cause false positives. A miss never establishes safety. An incomplete, failed or old check cannot rule out a listing.</p>
+<p>Public feeds cover phishing IPv4 addresses, domains and HTTP(S) URLs. No DNS resolution, parent-domain inference, malware file hashes or IPv6 feed. A list becomes stale after 48 hours or if its repository commit is over 72 hours old. Load feeds makes a new request.</p></details>
+</section>
+<footer>Beacon | Public lists by Phishing.Database <a href="NOTICE.txt">Sources and credits</a></footer>
+</main>
+</body></html>

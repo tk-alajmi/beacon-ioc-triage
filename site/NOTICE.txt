@@ -1,0 +1,14 @@
+Beacon | Sources and credits
+
+Phishing.Database ACTIVE lists (MIT)
+https://github.com/Phishing-Database/Phishing.Database
+https://github.com/Phishing-Database/Phishing.Database/blob/master/LICENSE
+Retrieved only at the visitor's request. No list data ships with Beacon.
+
+Optional user-provided IPtoASN tables (PDDL 1.0)
+https://iptoasn.com/
+
+Local country artwork: FAMFAMFAM flag icons, public domain.
+https://tkrotoff.github.io/famfamfam_flags/
+Sprite positions derived from the published icon coordinates.
+Historic icons may be missing or outdated. Use the country text as the primary label.

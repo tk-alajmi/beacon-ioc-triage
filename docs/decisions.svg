@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-labelledby="title desc">
+<title id="title">Triage   /   How to read a result</title><desc id="desc">An exact match means a listing. A host match is context only. Country and ASN do not affect the result.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#59e3c2"/></marker></defs>
+<rect width="1000" height="390" rx="20" fill="#102139"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<circle cx="48" cy="45" r="14" fill="none" stroke="#59e3c2" stroke-width="3"/><path d="M48 45l14 -14" stroke="#59e3c2" stroke-width="3"/>
+<text x="80" y="54" fill="white" font-size="28" font-weight="700">Triage   /   How to read a result</text>
+<g transform="translate(32 82)"><rect width="345" height="80" rx="12" fill="#1d3651"/><text x="20" y="33" font-size="21" font-weight="700" fill="#fff">Exact entry found</text><text x="20" y="60" font-size="17" fill="#cad9e8">Compare normalized values</text>
+<path d="M360 40H409" stroke="#59e3c2" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="427" width="509" height="80" rx="12" fill="#e8f7f4"/><text x="447" y="33" font-size="21" font-weight="700" fill="#075d53">Exact match</text><text x="447" y="60" font-size="17" fill="#193654">Check the source, age and surrounding activity.</text></g>
+<g transform="translate(32 180)"><rect width="345" height="80" rx="12" fill="#1d3651"/><text x="20" y="33" font-size="21" font-weight="700" fill="#fff">Only the URL host is listed</text><text x="20" y="60" font-size="17" fill="#cad9e8">No parent-domain expansion</text>
+<path d="M360 40H409" stroke="#59e3c2" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="427" width="509" height="80" rx="12" fill="#e8f7f4"/><text x="447" y="33" font-size="21" font-weight="700" fill="#075d53">Host match</text><text x="447" y="60" font-size="17" fill="#193654">The full URL is unconfirmed. Review shared hosting.</text></g>
+<g transform="translate(32 278)"><rect width="345" height="80" rx="12" fill="#1d3651"/><text x="20" y="33" font-size="21" font-weight="700" fill="#fff">No listing found</text><text x="20" y="60" font-size="17" fill="#cad9e8">Check the applicable sources</text>
+<path d="M360 40H409" stroke="#59e3c2" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="427" width="509" height="80" rx="12" fill="#e8f7f4"/><text x="447" y="33" font-size="21" font-weight="700" fill="#075d53">No match or incomplete evidence</text><text x="447" y="60" font-size="17" fill="#193654">Safety is unknown. Country and ASN do not change this.</text></g>
+</g></svg>

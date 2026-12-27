@@ -1,0 +1,46 @@
+name: Static Pages release
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: beacon-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node --test
+      - name: Stage only application assets
+        shell: bash
+        run: |
+          mkdir public
+          for file in index.html style.css countries.css countries.png NOTICE.txt app.mjs core.mjs network.mjs offline.mjs worker.mjs transport.mjs feeds.mjs; do
+            test -f "site/$file" && test ! -L "site/$file" || exit 1
+            cp "site/$file" public/
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+          retention-days: 1
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
